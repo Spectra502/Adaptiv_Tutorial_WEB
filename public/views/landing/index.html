@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <script>
+        // Only allow showing the Landing page right after creating a new profile
+        (function () {
+            try {
+                var allowed = localStorage.getItem('landingAllowed') === '1';
+                if (!allowed) {
+                    window.location.replace('/views/welcome');
+                } else {
+                    localStorage.removeItem('landingAllowed');
+                }
+            } catch (e) {
+                // If localStorage is not available, fall back to Welcome
+                window.location.replace('/views/welcome');
+            }
+        })();
+    </script>
+    <link href="../../styles/landing.css" rel="stylesheet">
+</head>
+<body>
+    <div class="landing-container">
+        <h1>Willkommen im Fahrzeug!</h1>
+        <p>Dieses Tutorial zeigt Ihnen, wie Sie die wichtigsten Assistenzsysteme dieses teilautomatisierten Fahrzeugs sicher und effizient nutzen<br>
+             - kompakt, praxisnah und direkt im Fahrzeug.<br><br>
+            Damit Sie nur die Informationen erhalten, die für Sie relevant sind, wird dieses Tutorial an Ihren
+            Wissensstand angepasst. Geben Sie dazu im nächsten Schritt bitte eine kurze Einschätzung ab.
+        </p>
+        <button class="enter-button" onclick="window.location.href='/views/preferencesTheoretical'">Anpassung starten</button>
+    </div>
+    <div class="footer">
+    <p>Basierend auf Ihren Angaben, wird das Tutorial individuell für Sie zusammengestellt. Die Kapitel zur Aktivierung/Deaktivierung des Systems sowie zu Verantwortung und Risiken bei der Nutzung sind standardmäßig enthalten.</p>
+    </div>
+</body>
+</html>
